@@ -2,7 +2,7 @@
 // Chalane ke liye: npm install && npm start  (Node 22.13 ya naya)
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib'), { WebSocketServer } = require('ws'), Google = require('./google.js'), Rank = require('./public/rank.js');
-const GID = (process.env.GOOGLE_CLIENT_ID || '').trim(), GRACE = +process.env.GRACE || 30000; let S;
+const GID = (/^\S+\.apps\.googleusercontent\.com$/.exec((process.env.GOOGLE_CLIENT_ID || '').trim()) || [''])[0], GRACE = +process.env.GRACE || 30000; let S;
 const { Match, CFG } = require('./public/sim.js'), World = require('./public/world.js');
 const PORT = +process.env.PORT || 3000, WAIT = +process.env.WAIT || 25, PUB = path.join(__dirname, 'public');
 if (process.env.MAX_PLAYERS) CFG.MAX_PLAYERS = +process.env.MAX_PLAYERS; if (process.env.MAX_HUMANS) CFG.MAX_HUMANS = +process.env.MAX_HUMANS; CFG.MAX_HUMANS = Math.min(CFG.MAX_HUMANS, CFG.MAX_PLAYERS);
