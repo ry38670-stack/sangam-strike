@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sangam-strike
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: TRUST_PROXY
+        value: 1
+      - key: WAIT
+        value: 40
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

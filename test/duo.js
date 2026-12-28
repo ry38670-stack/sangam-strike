@@ -1,0 +1,15 @@
+// Duo mode aur dosto ka code
+const { spawn } = require('child_process'), WebSocket = require('ws'), fs = require('fs'), os = require('os'), path = require('path');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-')), port = 3997, env = { ...process.env, PORT: port, WAIT: 3, DB_PATH: path.join(dir, 't.db') }; let sv = spawn(process.execPath, ['--no-warnings', path.join(__dirname, '../server.js')], { env, stdio: ['ignore', 'pipe', 'inherit'] });
+const wait = ms => new Promise(r => setTimeout(r, ms)), ok = (c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + x); if (!c) process.exitCode = 1; };
+class C { constructor() { this.log = []; this.ev = []; } open() { return new Promise((r, j) => { this.w = new WebSocket(`ws://127.0.0.1:${port}/ws`); this.w.on('open', r); this.w.on('error', j); this.w.on('close', () => this.closed = 1); this.w.on('message', d => { const m = JSON.parse(d); if (m.s) { this.s = m.s; this.m = m.m; this.n = (this.n || 0) + 1; this.b = (this.b || 0) + d.length; } else if (m.r === 'ev') { this.ev.push(m.ev); if (m.ev.e === 'init') this.init = m.ev; } else { this.log.push(m); if (m.r === 'auth') { this.prof = m.p; this.tok = m.tok; } } }); }); } send(o) { this.w.send(JSON.stringify(o)); } }
+(async () => {
+  await new Promise(r => sv.stdout.once('data', r)); const cs = []; for (let i = 0; i < 6; i++) { const c = new C(); await c.open(); cs.push(c); c.send({ t: 'auth', a: 'register', u: 'Dost' + i, p: 'secret1' }); await wait(250); }
+  ok(cs.every(c => c.prof), '6 account bane');
+  // 0,1 dost duo me; 2 ne wahi code dala par mode Squad chhod diya; 3,4 anjaan duo; 5 solo
+  const J = [['duo', 'SANGAM'], ['duo', 'SANGAM'], ['duo', ''], ['duo', ''], ['solo', '']]; await Promise.resolve(cs[0].send({ t: 'join', mode: J[0][0], party: J[0][1] })); await wait(60); cs[1].send({ t: 'join', mode: 'squad', party: 'SANGAM' }); await wait(60); cs[2].send({ t: 'join', mode: 'duo', party: '' }); await wait(60); cs[3].send({ t: 'join', mode: 'duo', party: '' }); await wait(60); cs[4].send({ t: 'join', mode: 'duo', party: 'SANGAM' }); await wait(60); cs[5].send({ t: 'join', mode: 'solo', party: '' }); await wait(4500);
+  const T = cs[0].init.roster, sz = {}; T.forEach(r => sz[r[2]] = (sz[r[2]] || 0) + 1); ok(T.length === 25 && Math.max(...Object.values(sz)) === 2, 'duo: 25 khiladi, team me zyada se zyada 2');
+  const nm = c => c.init.roster.find(r => r[0] === c.init.id), same = (a, b) => a.init.roster.some(r => r[1] === nm(b)[1] && !r[4]) && a.init.team === b.init.team;
+  ok(same(cs[0], cs[1]), 'code wale dost ek team me, chahe ek ne galat mode chuna ho'); ok(same(cs[2], cs[3]) || same(cs[2], cs[4]) || same(cs[3], cs[4]), 'akele aaye log aapas me team bane'); ok(!same(cs[0], cs[4]) && T.some(r => r[1] === 'Dost4'), 'teesra dost usi match me, par doosri team me'); ok(!T.some(r => r[1] === 'Dost5'), 'solo wala alag match me'); const S = cs[5].init.roster; ok(new Set(S.map(r => r[2])).size === 25, 'solo me sab akele');
+  sv.kill(); process.exit();
+})();

@@ -1,0 +1,18 @@
+{
+ "name": "sangam-strike",
+ "version": "1.2.0",
+ "private": true,
+ "description": "Prayagraj ke map par original battle royale game",
+ "main": "server.js",
+ "scripts": {
+  "start": "node --no-warnings server.js",
+  "test": "node test/bots.js 4 && node --no-warnings test/net.js && node --no-warnings test/account.js"
+ },
+ "engines": {
+  "node": ">=22.13"
+ },
+ "dependencies": {
+  "pg": "^8.18.0",
+  "ws": "^8.18.0"
+ }
+}
