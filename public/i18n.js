@@ -3,7 +3,41 @@
 (function (G) {
 'use strict';
 const LANGS = [['hl', 'Hinglish'], ['hi', 'हिन्दी'], ['en', 'English'], ['bn', 'বাংলা'], ['mr', 'मराठी']];
-const R = `Prayagraj ka map ban raha hai...|प्रयागराज का नक्शा बन रहा है...|Building the Prayagraj map...|প্রয়াগরাজের মানচিত্র তৈরি হচ্ছে...|प्रयागराजचा नकाशा तयार होत आहे...
+const R = `Teen nadiyan. Ek yuddh. Ek Mahayoddha.|तीन नदियां। एक युद्ध। एक महायोद्धा।|Three rivers. One battle. One great warrior.|তিন নদী। এক যুদ্ধ। এক মহাযোদ্ধা।|तीन नद्या. एक युद्ध. एक महायोद्धा.
+Created by|निर्माता|Created by|নির্মাতা|निर्माता
+Trailer|ट्रेलर|Trailer|ট্রেলার|ट्रेलर
+Trailer dekho|ट्रेलर देखो|Watch the trailer|ট্রেলার দেখুন|ट्रेलर पहा
+Kaise khelein|कैसे खेलें|How to play|কীভাবে খেলবেন|कसे खेळायचे
+Samajh gaya|समझ गया|Got it|বুঝেছি|समजले
+Ab khelo|अब खेलो|Play now|এবার খেলুন|आता खेळा
+Dobara dekho|दोबारा देखो|Watch again|আবার দেখুন|पुन्हा पहा
+Skip|छोड़ो|Skip|এড়িয়ে যান|वगळा
+Chalo aur daudo|चलो और दौड़ो|Move and sprint|হাঁটুন ও দৌড়ান|चाला आणि धावा
+Baayein gole ko khincho. Zor se upar khincho to daud lock ho jaati hai.|बाएं गोले को खींचो। ज़ोर से ऊपर खींचो तो दौड़ लॉक हो जाती है।|Drag the left stick. Push it far up to lock the sprint.|বাঁ দিকের গোলটি টানুন। জোরে উপরে টানলে দৌড় লক হয়।|डावा गोल ओढा. जोरात वर ओढल्यास धावणे लॉक होते.
+Nishana aur fire|निशाना और फायर|Aim and fire|নিশানা ও গুলি|नेम आणि फायर
+Screen par ungli ghumakar dekho, laal button se goli chalao, gol nishaan se scope kholo.|स्क्रीन पर उंगली घुमाकर देखो, लाल बटन से गोली चलाओ, गोल निशान से स्कोप खोलो।|Swipe the screen to look, tap red to fire, tap the target icon to aim.|স্ক্রিনে আঙুল ঘুরিয়ে দেখুন, লাল বোতামে গুলি, গোল চিহ্নে স্কোপ।|स्क्रीनवर बोट फिरवून पहा, लाल बटणाने गोळी, गोल चिन्हाने स्कोप.
+Slide aur peek|स्लाइड और पीक|Slide and peek|স্লাইড ও পিক|स्लाइड आणि पीक
+Daudte hue slide dabao. Deewar ke peeche se jhaankne ke liye peek dabao.|दौड़ते हुए स्लाइड दबाओ। दीवार के पीछे से झांकने के लिए पीक दबाओ।|Tap slide while sprinting. Tap peek to lean out from cover.|দৌড়ানোর সময় স্লাইড চাপুন। আড়াল থেকে উঁকি দিতে পিক চাপুন।|धावताना स्लाइड दाबा. आडोशातून डोकावण्यासाठी पीक दाबा.
+Loot uthao|लूट उठाओ|Grab loot|লুট তুলুন|लूट उचला
+Plane se koodo, gun, vest aur helmet uthao. Laal ghere (zone) ke andar raho.|प्लेन से कूदो, गन, वेस्ट और हेलमेट उठाओ। लाल घेरे (ज़ोन) के अंदर रहो।|Jump from the plane, pick up a gun, vest and helmet. Stay inside the red zone line.|প্লেন থেকে ঝাঁপ দিন, বন্দুক, ভেস্ট ও হেলমেট নিন। লাল বৃত্তের (জোন) ভিতরে থাকুন।|विमानातून उडी घ्या, गन, वेस्ट आणि हेल्मेट घ्या. लाल वर्तुळाच्या (झोन) आत रहा.
+Khud ko bachao|खुद को बचाओ|Stay alive|নিজেকে বাঁচান|स्वतःला वाचवा
+Patti, first aid aur Josh Drink se jaan wapas lao. Gire hue saathi ko uthao.|पट्टी, फर्स्ट एड और जोश ड्रिंक से जान वापस लाओ। गिरे हुए साथी को उठाओ।|Heal with bandages, first aid and Josh Drink. Revive knocked teammates.|ব্যান্ডেজ, ফার্স্ট এইড ও জোশ ড্রিংকে সুস্থ হোন। পড়ে যাওয়া সঙ্গীকে তুলুন।|पट्टी, फर्स्ट एड आणि जोश ड्रिंकने बरे व्हा. पडलेल्या साथीदाराला उठवा.
+Dosto ke saath|दोस्तों के साथ|With friends|বন্ধুদের সঙ্গে|मित्रांसोबत
+Private room banao, code WhatsApp par bhejo aur mic se baat karo.|प्राइवेट रूम बनाओ, कोड WhatsApp पर भेजो और माइक से बात करो।|Make a private room, send the code on WhatsApp and talk on the mic.|প্রাইভেট রুম বানান, কোড WhatsApp-এ পাঠান, মাইকে কথা বলুন।|प्रायव्हेट रूम बनवा, कोड WhatsApp वर पाठवा आणि माइकवर बोला.
+Jahan teen nadiyan milti hain|जहां तीन नदियां मिलती हैं|Where three rivers meet|যেখানে তিন নদী মেলে|जिथे तीन नद्या मिळतात
+Asli jagah, asli jung|असली जगह, असली जंग|Real places, real battle|আসল জায়গা, আসল যুদ্ধ|खरी जागा, खरी लढाई
+25 khiladi|25 खिलाड़ी|25 players|২৫ খেলোয়াড়|25 खेळाडू
+Ek plane. Ek hi team bachegi.|एक प्लेन। एक ही टीम बचेगी।|One plane. Only one team survives.|এক প্লেন। একটাই দল বাঁচবে।|एक विमान. एकच संघ वाचेल.
+Daudo. Slide karo.|दौड़ो। स्लाइड करो।|Sprint. Slide.|দৌড়াও। স্লাইড করো।|धावा. स्लाइड करा.
+Peek karke nishana lagao|पीक करके निशाना लगाओ|Peek and take the shot|উঁকি দিয়ে নিশানা করো|डोकावून नेम धरा
+Gaadi bhagao|गाड़ी भगाओ|Hit the road|গাড়ি ছোটাও|गाडी पळवा
+11 tarah ki gaadiyan|11 तरह की गाड़ियां|11 kinds of vehicles|১১ রকমের গাড়ি|11 प्रकारच्या गाड्या
+Pehle 40 kill, wahi jeeta|पहले 40 किल, वही जीता|First to 40 kills wins|আগে ৪০ কিল, সেই জয়ী|आधी 40 किल, तोच विजेता
+Dhamaka|धमाका|Boom|বিস্ফোরণ|धमाका
+Phislo|फिसलो|Slide|স্লাইড|घसरा
+Dushman ki laal kinari|दुश्मन की लाल किनारी|Red enemy outline|শত্রুর লাল রেখা|शत्रूची लाल कडा
+Q / T jhaanko, X gun rakho|Q / T झांको, X गन रखो|Q / T peek, X holster|Q / T উঁকি, X বন্দুক রাখুন|Q / T डोकवा, X बंदूक ठेवा
+Prayagraj ka map ban raha hai...|प्रयागराज का नक्शा बन रहा है...|Building the Prayagraj map...|প্রয়াগরাজের মানচিত্র তৈরি হচ্ছে...|प्रयागराजचा नकाशा तयार होत आहे...
 Ganga aur Yamuna me paani bhar raha hai...|गंगा और यमुना में पानी भर रहा है...|Filling the Ganga and Yamuna...|গঙ্গা ও যমুনায় জল ভরছে...|गंगा आणि यमुनेत पाणी भरत आहे...
 Khiladi aur kapde aa rahe hain... {0}|खिलाड़ी और कपड़े आ रहे हैं... {0}|Loading players and outfits... {0}|খেলোয়াড় ও পোশাক আসছে... {0}|खेळाडू आणि कपडे येत आहेत... {0}
 Server dhoondh rahe hain...|सर्वर ढूंढ रहे हैं...|Looking for the server...|সার্ভার খোঁজা হচ্ছে...|सर्व्हर शोधत आहे...
@@ -93,13 +127,13 @@ Airdrop aa raha hai! Map par laal nishaan dekho|एयरड्रॉप आ र
 Zone sikud raha hai, andar bhaago!|ज़ोन सिकुड़ रहा है, अंदर भागो!|The zone is shrinking, run inside!|জোন ছোট হচ্ছে, ভিতরে দৌড়ান!|झोन लहान होत आहे, आत पळा!
 Naya safe zone map par hai|नया सेफ़ ज़ोन नक्शे पर है|New safe zone is on the map|নতুন সেফ জোন মানচিত্রে|नवीन सेफ झोन नकाशावर आहे
 Tum wapas khade ho gaye!|आप वापस खड़े हो गए!|You are back on your feet!|আপনি আবার উঠে দাঁড়িয়েছেন!|तुम्ही पुन्हा उभे राहिलात!
-SANGAM KE SULTAN! Tum jeet gaye|संगम के सुल्तान! आप जीत गए|SULTAN OF THE SANGAM! You won|সঙ্গমের সুলতান! আপনি জিতেছেন|संगमचे सुलतान! तुम्ही जिंकलात
+SANGAM KE MAHAYODDHA! Tum jeet gaye|संगम के महायोद्धा! आप जीत गए|CHAMPION OF THE SANGAM! You won|সঙ্গমের মহাযোদ্ধা! আপনি জিতেছেন|संगमचे महायोद्धा! तुम्ही जिंकलात
 Kood jao|कूद जाओ|Jump out|ঝাঁপ দিন|उडी मारा
 {0} me baitho|{0} में बैठो|Get in: {0}|{0}-এ উঠুন|{0} मध्ये बसा
 {0} ko uthao|{0} को उठाओ|Revive {0}|{0}-কে তুলুন|{0} ला उठवा
 Knock! Saathi ke paas rengkar jao|नॉक! साथी के पास रेंगकर जाओ|Knocked! Crawl to a teammate|নক! সঙ্গীর কাছে হামাগুড়ি দিয়ে যান|नॉक! साथीदाराकडे रांगत जा
 Map dekho aur apni jagah chunkar kood jao|नक्शा देखो और अपनी जगह चुनकर कूद जाओ|Check the map, pick your spot and jump|মানচিত্র দেখে জায়গা বেছে ঝাঁপ দিন|नकाशा पाहून जागा निवडा आणि उडी मारा
-Sangam ke Sultan!|संगम के सुल्तान!|Sultan of the Sangam!|সঙ্গমের সুলতান!|संगमचे सुलतान!
+Sangam ke Mahayoddha!|संगम के महायोद्धा!|Champion of the Sangam!|সঙ্গমের মহাযোদ্ধা!|संगमचे महायोद्धा!
 Bahut badhiya, bas thoda sa reh gaya|बहुत बढ़िया, बस थोड़ा सा रह गया|Great run, so close|দারুণ, একটুর জন্য হলো না|खूप छान, थोडक्यात राहिले
 Koi baat nahi, agli baar pakka|कोई बात नहीं, अगली बार पक्का|No worries, next time for sure|কোনো ব্যাপার না, পরের বার নিশ্চয়ই|काही हरकत नाही, पुढच्या वेळी नक्की
 Damage|डैमेज|Damage|ড্যামেজ|डॅमेज
@@ -164,7 +198,7 @@ Chhod gaya|छोड़ गया|Left|চলে গেছে|सोडून �
 Nadi|नदी|River|নদী|नदी
 WASD chalo, Shift daudo, Space kood|WASD चलो, Shift दौड़ो, Space कूदो|WASD move, Shift sprint, Space jump|WASD চলা, Shift দৌড়, Space লাফ|WASD चाला, Shift धावा, Space उडी
 Click fire, right click nishana, R reload|क्लिक फ़ायर, राइट क्लिक निशाना, R रीलोड|Click fire, right click aim, R reload|ক্লিক ফায়ার, রাইট ক্লিক নিশানা, R রিলোড|क्लिक फायर, राइट क्लिक नेम, R रीलोड
-C jhuko, Z leto, F uthao, E gaadi / saathi|C झुको, Z लेटो, F उठाओ, E गाड़ी / साथी|C crouch, Z prone, F pick up, E vehicle / revive|C নিচু, Z শোয়া, F তোলা, E গাড়ি / সঙ্গী|C वाका, Z झोपा, F उचला, E गाडी / साथीदार
+C jhuko, daudte hue C phislo, Z leto, F uthao, E gaadi / saathi|C झुको, दौड़ते हुए C फिसलो, Z लेटो, F उठाओ, E गाड़ी / साथी|C crouch (slide while running), Z prone, F pick up, E vehicle / teammate|C বসুন (দৌড়ে C স্লাইড), Z শুয়ে পড়ুন, F তুলুন, E গাড়ি / সঙ্গী|C वाका (धावताना C घसरा), Z झोपा, F उचला, E गाडी / साथीदार
 G bomb, H patti, J kit, K chai, L energy drink, 1 / 2 gun|G बम, H पट्टी, J किट, K चाय, L drink, 1 / 2 गन|G grenade, H bandage, J kit, K chai, L drink, 1 / 2 gun|G বোমা, H ব্যান্ডেজ, J কিট, K চা, L drink, 1 / 2 বন্দুক|G बॉम्ब, H पट्टी, J किट, K चहा, L drink, 1 / 2 बंदूक
 M map, B message, V mic, Esc cursor|M नक्शा, B संदेश, V माइक, Esc कर्सर|M map, B message, V mic, Esc cursor|M মানচিত্র, B বার্তা, V মাইক, Esc কার্সর|M नकाशा, B संदेश, V माइक, Esc कर्सर
 Chalo, mere peeche aao!|चलो, मेरे पीछे आओ!|Come on, follow me!|চলো, আমার পিছনে এসো!|चला, माझ्या मागे या!
@@ -250,6 +284,25 @@ Barabari!|बराबरी!|Draw!|ড্র!|बरोबरी!
 Jeet gaye!|जीत गए!|Victory!|জিতেছি!|जिंकलो!
 Haar gaye|हार गए|Defeat|হেরে গেছেন|हरलो
 Sikke +{0}. TDM se rank nahi badalti, kills aur jeet jud jaate hain.|सिक्के +{0}। TDM से रैंक नहीं बदलती, किल और जीत जुड़ जाते हैं।|Coins +{0}. TDM does not change your rank; kills and wins still count.|কয়েন +{0}। TDM-এ র‍্যাঙ্ক বদলায় না, কিল ও জয় যোগ হয়।|नाणी +{0}. TDM ने रँक बदलत नाही, किल आणि विजय जोडले जातात.
+Normal|नॉर्मल|Normal|সাধারণ|नॉर्मल
+Private room|प्राइवेट रूम|Private room|প্রাইভেট রুম|प्रायव्हेट रूम
+Private room: sirf code wale dost aayenge. Isme rank nahi badalti.|प्राइवेट रूम: सिर्फ कोड वाले दोस्त आएंगे। इसमें रैंक नहीं बदलती।|Private room: only friends with the code can join. Rank does not change.|প্রাইভেট রুম: শুধু কোড থাকা বন্ধুরা আসবে। র‍্যাঙ্ক বদলায় না।|प्रायव्हेट रूम: फक्त कोड असलेले मित्र येतील. रँक बदलत नाही.
+Code|कोड|Code|কোড|कोड
+Host|होस्ट|Host|হোস্ট|होस्ट
+Team A|टीम A|Team A|টিম A|टीम A
+Team B|टीम B|Team B|টিম B|टीम B
+Bina team|बिना टीम|No team|টিম ছাড়া|टीमशिवाय
+Is team me aao|इस टीम में आओ|Join this team|এই টিমে আসুন|या टीममध्ये या
+Koi bhi team|कोई भी टीम|Any team|যেকোনো টিম|कोणतीही टीम
+Khali jagah bots bharein|खाली जगह बॉट भरें|Fill empty places with bots|খালি জায়গায় বট|रिकाम्या जागी बॉट
+Khali jagah bots bharenge.|खाली जगह बॉट भरेंगे।|Bots will fill the empty places.|খালি জায়গা বট ভরবে।|रिकाम्या जागा बॉट भरतील.
+Khali jagah bots bharenge. Host ke shuru karne ka intezaar hai.|खाली जगह बॉट भरेंगे। होस्ट के शुरू करने का इंतज़ार है।|Bots will fill the empty places. Waiting for the host to start.|খালি জায়গা বট ভরবে। হোস্টের শুরু করার অপেক্ষা।|रिकाम्या जागा बॉट भरतील. होस्ट सुरू करण्याची वाट पाहत आहोत.
+Bina bots ke match.|बिना बॉट के मैच।|A match without bots.|বট ছাড়া ম্যাচ।|बॉटशिवाय सामना.
+Bina bots ke match. Host ke shuru karne ka intezaar hai.|बिना बॉट के मैच। होस्ट के शुरू करने का इंतज़ार है।|A match without bots. Waiting for the host to start.|বট ছাড়া ম্যাচ। হোস্টের শুরু করার অপেক্ষা।|बॉटशिवाय सामना. होस्ट सुरू करण्याची वाट पाहत आहोत.
+Match shuru karo|मैच शुरू करो|Start match|ম্যাচ শুরু করুন|सामना सुरू करा
+Link copy ho gaya|लिंक कॉपी हो गया|Link copied|লিঙ্ক কপি হয়েছে|लिंक कॉपी झाली
+Private room ka code kam se kam 4 akshar ka rakho.|प्राइवेट रूम का कोड कम से कम 4 अक्षर का रखें।|A private room code needs at least 4 characters.|প্রাইভেট রুমের কোড অন্তত ৪ অক্ষরের হোক।|प्रायव्हेट रूमचा कोड किमान 4 अक्षरांचा ठेवा.
+Private room me rank nahi badalti, kills aur jeet jud jaate hain.|प्राइवेट रूम में रैंक नहीं बदलती, किल और जीत जुड़ जाते हैं।|Private rooms do not change your rank; kills and wins still count.|প্রাইভেট রুমে র‍্যাঙ্ক বদলায় না, কিল ও জয় যোগ হয়।|प्रायव्हेट रूममध्ये रँक बदलत नाही, किल आणि विजय जोडले जातात.
 Mashaal Bottle|मशाल बोतल|Fire Bottle|মশাল বোতল|मशाल बाटली
 {0}x Scope|{0}x स्कोप|{0}x Scope|{0}x স্কোপ|{0}x स्कोप
 Auto Rickshaw|ऑटो रिक्शा|Auto Rickshaw|অটো রিকশা|ऑटो रिक्षा
@@ -289,7 +342,7 @@ Beanie|बीनी|Beanie|বিনি|बीनी
 Bhusa Hat|भूसा हैट|Straw Hat|খড়ের টুপি|गवती हॅट
 Cowboy Hat|काउबॉय हैट|Cowboy Hat|কাউবয় হ্যাট|काउबॉय हॅट
 Fedora|फ़ेडोरा|Fedora|ফেডোরা|फेडोरा
-Sangam Sultan|संगम सुल्तान|Sangam Sultan|সঙ্গম সুলতান|संगम सुलतान
+Sangam Samrat|संगम सम्राट|Sangam Samrat|সঙ্গম সম্রাট|संगम सम्राट
 Civil Lines|सिविल लाइन्स|Civil Lines|সিভিল লাইনস|सिव्हिल लाइन्स
 Chowk|चौक|Chowk|চক|चौक
 Prayagraj Jn|प्रयागराज जं.|Prayagraj Jn|প্রয়াগরাজ জং|प्रयागराज जं.
