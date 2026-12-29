@@ -3,7 +3,20 @@
 (function (G) {
 'use strict';
 const LANGS = [['hl', 'Hinglish'], ['hi', 'हिन्दी'], ['en', 'English'], ['bn', 'বাংলা'], ['mr', 'मराठी']];
-const R = `Teen nadiyan. Ek yuddh. Ek Mahayoddha.|तीन नदियां। एक युद्ध। एक महायोद्धा।|Three rivers. One battle. One great warrior.|তিন নদী। এক যুদ্ধ। এক মহাযোদ্ধা।|तीन नद्या. एक युद्ध. एक महायोद्धा.
+const R = `Naam 2 se 16 akshar ka likho. Sirf akshar, number, space ya _ chalega.|नाम 2 से 16 अक्षर का लिखो। सिर्फ अक्षर, नंबर, स्पेस या _ चलेगा।|Use a name of 2 to 16 letters, numbers, spaces or _.|২ থেকে ১৬ অক্ষরের নাম লিখুন। শুধু অক্ষর, সংখ্যা, স্পেস বা _ চলবে।|2 ते 16 अक्षरांचे नाव लिहा. फक्त अक्षरे, अंक, स्पेस किंवा _ चालेल.
+Ye naam kisi ne le liya hai. Doosra naam likho.|यह नाम किसी ने ले लिया है। दूसरा नाम लिखो।|That name is taken. Try another one.|এই নাম কেউ নিয়ে নিয়েছে। অন্য নাম লিখুন।|हे नाव कोणीतरी घेतले आहे. दुसरे नाव लिहा.
+Is naam se koi account nahi hai. Naya account dabao.|इस नाम से कोई अकाउंट नहीं है। नया अकाउंट दबाओ।|No account has this name. Tap New account.|এই নামে কোনো অ্যাকাউন্ট নেই। নতুন অ্যাকাউন্ট চাপুন।|या नावाचे खाते नाही. नवीन खाते दाबा.
+Password galat hai. Dobara likho.|पासवर्ड गलत है। दोबारा लिखो।|Wrong password. Try again.|পাসওয়ার্ড ভুল। আবার লিখুন।|पासवर्ड चुकीचा आहे. पुन्हा लिहा.
+Password (6+ akshar)|पासवर्ड (6+ अक्षर)|Password (6+ letters)|পাসওয়ার্ড (৬+ অক্ষর)|पासवर्ड (6+ अक्षरे)
+Dikhao|दिखाओ|Show|দেখান|दाखवा
+Chhupao|छुपाओ|Hide|লুকান|लपवा
+Account ban raha hai...|अकाउंट बन रहा है...|Creating your account...|অ্যাকাউন্ট তৈরি হচ্ছে...|खाते तयार होत आहे...
+Server se jud rahe hain, 1 minute tak lag sakta hai...|सर्वर से जुड़ रहे हैं, 1 मिनट तक लग सकता है...|Connecting to the server, this can take a minute...|সার্ভারে যুক্ত হচ্ছে, ১ মিনিট লাগতে পারে...|सर्व्हरशी जोडत आहे, 1 मिनिट लागू शकतो...
+Server se jawab nahi aaya. Dobara dabao.|सर्वर से जवाब नहीं आया। दोबारा दबाओ।|The server did not answer. Tap again.|সার্ভার উত্তর দেয়নি। আবার চাপুন।|सर्व्हरकडून उत्तर आले नाही. पुन्हा दाबा.
+Server se connection nahi ho pa raha. Internet dekhkar dobara dabao.|सर्वर से कनेक्शन नहीं हो पा रहा। इंटरनेट देखकर दोबारा दबाओ।|Cannot reach the server. Check your internet and tap again.|সার্ভারে যুক্ত হওয়া যাচ্ছে না। ইন্টারনেট দেখে আবার চাপুন।|सर्व्हरशी जोडता येत नाही. इंटरनेट तपासून पुन्हा दाबा.
+Server se connection nahi ho pa raha. Internet dekhkar Login dabao.|सर्वर से कनेक्शन नहीं हो पा रहा। इंटरनेट देखकर लॉगिन दबाओ।|Cannot reach the server. Check your internet and tap Login.|সার্ভারে যুক্ত হওয়া যাচ্ছে না। ইন্টারনেট দেখে লগইন চাপুন।|सर्व्हरशी जोडता येत नाही. इंटरनेट तपासून लॉगिन दाबा.
+Server se connection toot gaya. Login dabao, khud jud jayega.|सर्वर से कनेक्शन टूट गया। लॉगिन दबाओ, खुद जुड़ जाएगा।|Connection lost. Tap Login to reconnect.|সংযোগ বিচ্ছিন্ন। লগইন চাপুন, নিজেই যুক্ত হবে।|कनेक्शन तुटले. लॉगिन दाबा, आपोआप जोडेल.
+Teen nadiyan. Ek yuddh. Ek Mahayoddha.|तीन नदियां। एक युद्ध। एक महायोद्धा।|Three rivers. One battle. One great warrior.|তিন নদী। এক যুদ্ধ। এক মহাযোদ্ধা।|तीन नद्या. एक युद्ध. एक महायोद्धा.
 Created by|निर्माता|Created by|নির্মাতা|निर्माता
 Trailer|ट्रेलर|Trailer|ট্রেলার|ट्रेलर
 Trailer dekho|ट्रेलर देखो|Watch the trailer|ট্রেলার দেখুন|ट्रेलर पहा
