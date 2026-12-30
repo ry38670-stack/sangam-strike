@@ -2,7 +2,7 @@
 (function (G) {
 'use strict';
 const World = G.World || require('./world.js'), { clamp, len } = World;
-const CFG = { MAX_PLAYERS: 25, MAX_HUMANS: 15, TEAM: 4 }; // 50 players ke liye MAX_PLAYERS: 50 kar dein
+const CFG = { MAX_PLAYERS: 50, MAX_HUMANS: 50, TEAM: 4 }; // ek match me kul 50; jitne asli kam hon utne bots
 const WEAPONS = {
   bijli: { n: 'Bijli AR', d: 27, rpm: 690, mag: 30, rl: 2.1, sp: 0.011, rc: 0.010, rng: 420, auto: 1, am: 'light', cls: 'ar' },
   toofan: { n: 'Toofan-7', d: 34, rpm: 580, mag: 30, rl: 2.4, sp: 0.015, rc: 0.016, rng: 380, auto: 1, am: 'heavy', cls: 'ar' },

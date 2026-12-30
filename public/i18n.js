@@ -3,7 +3,23 @@
 (function (G) {
 'use strict';
 const LANGS = [['hl', 'Hinglish'], ['hi', 'हिन्दी'], ['en', 'English'], ['bn', 'বাংলা'], ['mr', 'मराठी']];
-const R = `Naam 2 se 16 akshar ka likho. Sirf akshar, number, space ya _ chalega.|नाम 2 से 16 अक्षर का लिखो। सिर्फ अक्षर, नंबर, स्पेस या _ चलेगा।|Use a name of 2 to 16 letters, numbers, spaces or _.|২ থেকে ১৬ অক্ষরের নাম লিখুন। শুধু অক্ষর, সংখ্যা, স্পেস বা _ চলবে।|2 ते 16 अक्षरांचे नाव लिहा. फक्त अक्षरे, अंक, स्पेस किंवा _ चालेल.
+const R = `Control badlo (button khincho, chhota-bada karo)|कंट्रोल बदलो (बटन खींचो, छोटा-बड़ा करो)|Edit controls (drag and resize buttons)|কন্ট্রোল বদলান (বোতাম টানুন, ছোট-বড় করুন)|कंट्रोल बदला (बटणे ओढा, लहान-मोठी करा)
+Kisi button ko chhuo aur khincho|किसी बटन को छुओ और खींचो|Touch a button and drag it|কোনো বোতাম ছুঁয়ে টানুন|बटणाला स्पर्श करून ओढा
+Chalna aur ladna|चलना और लड़ना|On foot|চলা ও লড়াই|चालणे आणि लढणे
+Size|साइज़|Size|আকার|आकार
+Halka|हल्का|Fade|হালকা|फिकट
+Pehle jaisa|पहले जैसा|Reset|আগের মতো|पूर्वीसारखे
+Cancel|कैंसल|Cancel|বাতিল|रद्द करा
+Chalne ka gola|चलने का गोला|Joystick|চলার গোল|चालण्याचा गोल
+Baayan fire|बायां फायर|Left fire|বাঁ দিকের গুলি|डावा फायर
+Bandook|बंदूक|Guns|বন্দুক|बंदूक
+Dawai|दवाई|Healing|ওষুধ|औषध
+Slide|स्लाइड|Slide|স্লাইড|स्लाइड
+Peek baayein|पीक बाएं|Peek left|বাঁয়ে পিক|डावीकडे पीक
+Peek daayein|पीक दाएं|Peek right|ডানে পিক|उजवीकडे पीक
+Gas|गैस|Gas|গ্যাস|गॅस
+Koodo|कूदो|Jump|লাফ|उडी
+Naam 2 se 16 akshar ka likho. Sirf akshar, number, space ya _ chalega.|नाम 2 से 16 अक्षर का लिखो। सिर्फ अक्षर, नंबर, स्पेस या _ चलेगा।|Use a name of 2 to 16 letters, numbers, spaces or _.|২ থেকে ১৬ অক্ষরের নাম লিখুন। শুধু অক্ষর, সংখ্যা, স্পেস বা _ চলবে।|2 ते 16 अक्षरांचे नाव लिहा. फक्त अक्षरे, अंक, स्पेस किंवा _ चालेल.
 Ye naam kisi ne le liya hai. Doosra naam likho.|यह नाम किसी ने ले लिया है। दूसरा नाम लिखो।|That name is taken. Try another one.|এই নাম কেউ নিয়ে নিয়েছে। অন্য নাম লিখুন।|हे नाव कोणीतरी घेतले आहे. दुसरे नाव लिहा.
 Is naam se koi account nahi hai. Naya account dabao.|इस नाम से कोई अकाउंट नहीं है। नया अकाउंट दबाओ।|No account has this name. Tap New account.|এই নামে কোনো অ্যাকাউন্ট নেই। নতুন অ্যাকাউন্ট চাপুন।|या नावाचे खाते नाही. नवीन खाते दाबा.
 Password galat hai. Dobara likho.|पासवर्ड गलत है। दोबारा लिखो।|Wrong password. Try again.|পাসওয়ার্ড ভুল। আবার লিখুন।|पासवर्ड चुकीचा आहे. पुन्हा लिहा.
@@ -39,7 +55,7 @@ Dosto ke saath|दोस्तों के साथ|With friends|বন্ধ�
 Private room banao, code WhatsApp par bhejo aur mic se baat karo.|प्राइवेट रूम बनाओ, कोड WhatsApp पर भेजो और माइक से बात करो।|Make a private room, send the code on WhatsApp and talk on the mic.|প্রাইভেট রুম বানান, কোড WhatsApp-এ পাঠান, মাইকে কথা বলুন।|प्रायव्हेट रूम बनवा, कोड WhatsApp वर पाठवा आणि माइकवर बोला.
 Jahan teen nadiyan milti hain|जहां तीन नदियां मिलती हैं|Where three rivers meet|যেখানে তিন নদী মেলে|जिथे तीन नद्या मिळतात
 Asli jagah, asli jung|असली जगह, असली जंग|Real places, real battle|আসল জায়গা, আসল যুদ্ধ|खरी जागा, खरी लढाई
-25 khiladi|25 खिलाड़ी|25 players|২৫ খেলোয়াড়|25 खेळाडू
+50 khiladi|50 खिलाड़ी|50 players|৫০ খেলোয়াড়|50 खेळाडू
 Ek plane. Ek hi team bachegi.|एक प्लेन। एक ही टीम बचेगी।|One plane. Only one team survives.|এক প্লেন। একটাই দল বাঁচবে।|एक विमान. एकच संघ वाचेल.
 Daudo. Slide karo.|दौड़ो। स्लाइड करो।|Sprint. Slide.|দৌড়াও। স্লাইড করো।|धावा. स्लाइड करा.
 Peek karke nishana lagao|पीक करके निशाना लगाओ|Peek and take the shot|উঁকি দিয়ে নিশানা করো|डोकावून नेम धरा
@@ -55,7 +71,7 @@ Ganga aur Yamuna me paani bhar raha hai...|गंगा और यमुना �
 Khiladi aur kapde aa rahe hain... {0}|खिलाड़ी और कपड़े आ रहे हैं... {0}|Loading players and outfits... {0}|খেলোয়াড় ও পোশাক আসছে... {0}|खेळाडू आणि कपडे येत आहेत... {0}
 Server dhoondh rahe hain...|सर्वर ढूंढ रहे हैं...|Looking for the server...|সার্ভার খোঁজা হচ্ছে...|सर्व्हर शोधत आहे...
 Is device par 3D graphics (WebGL) nahi chal paaya. Chrome update karke dekho.|इस डिवाइस पर 3D ग्राफ़िक्स (WebGL) नहीं चला। Chrome अपडेट करके देखें।|3D graphics (WebGL) did not start on this device. Try updating Chrome.|এই ডিভাইসে 3D গ্রাফিক্স (WebGL) চলেনি। Chrome আপডেট করে দেখুন।|या डिव्हाइसवर 3D ग्राफिक्स (WebGL) चालले नाही. Chrome अपडेट करून पहा.
-25 khiladi, ek Prayagraj, aakhri team jeetegi.|25 खिलाड़ी, एक प्रयागराज, आख़िरी टीम जीतेगी।|25 players, one Prayagraj, last team standing wins.|২৫ জন খেলোয়াড়, একটাই প্রয়াগরাজ, শেষ দলই জিতবে।|25 खेळाडू, एक प्रयागराज, शेवटचा संघ जिंकेल.
+50 khiladi, ek Prayagraj, aakhri team jeetegi.|50 खिलाड़ी, एक प्रयागराज, आख़िरी टीम जीतेगी।|50 players, one Prayagraj, last team standing wins.|৫০ জন খেলোয়াড়, একটাই প্রয়াগরাজ, শেষ দলই জিতবে।|50 खेळाडू, एक प्रयागराज, शेवटचा संघ जिंकेल.
 Naam aur password se login|नाम और पासवर्ड से लॉगिन|Log in with name and password|নাম ও পাসওয়ার্ড দিয়ে লগইন|नाव आणि पासवर्डने लॉगिन
 Khiladi ka naam|खिलाड़ी का नाम|Player name|খেলোয়াড়ের নাম|खेळाडूचे नाव
 Password|पासवर्ड|Password|পাসওয়ার্ড|पासवर्ड
@@ -89,7 +105,7 @@ Match se connection toot gaya tha. Result save ho gaya.|मैच से कन�
 Voice chat dosto ke saath online match me chalti hai|वॉइस चैट दोस्तों के साथ ऑनलाइन मैच में चलती है|Voice chat works in online matches with friends|ভয়েস চ্যাট বন্ধুদের সঙ্গে অনলাইন ম্যাচে চলে|व्हॉइस चॅट मित्रांसोबत ऑनलाइन मॅचमध्ये चालते
 Mic ki permission nahi mili|माइक की अनुमति नहीं मिली|Microphone permission was denied|মাইকের অনুমতি মেলেনি|माइकची परवानगी मिळाली नाही
 Dosto ko bulao, sab ek hi code daalkar saath me Khelo dabao.|दोस्तों को बुलाएं, सब एक ही कोड डालकर साथ में खेलो दबाएं।|Invite friends: everyone enters the same code and presses Play together.|বন্ধুদের ডাকুন, সবাই একই কোড দিয়ে একসঙ্গে খেলুন চাপুন।|मित्रांना बोलवा, सगळ्यांनी एकच कोड टाकून एकत्र खेळा दाबा.
-Akele mode: tum aur 24 bots. Progress isi device par save hota hai.|अकेले मोड: आप और 24 बॉट। प्रगति इसी डिवाइस पर सेव होती है।|Offline mode: you and 24 bots. Progress is saved on this device.|একা মোড: আপনি আর ২৪ বট। অগ্রগতি এই ডিভাইসেই সেভ হয়।|एकट्याचा मोड: तुम्ही आणि 24 बॉट. प्रगती याच डिव्हाइसवर सेव्ह होते.
+Akele mode: tum aur 49 bots. Progress isi device par save hota hai.|अकेले मोड: आप और 49 बॉट। प्रगति इसी डिवाइस पर सेव होती है।|Offline mode: you and 49 bots. Progress is saved on this device.|একা মোড: আপনি আর ৪৯ বট। অগ্রগতি এই ডিভাইসেই সেভ হয়।|एकट्याचा मोड: तुम्ही आणि 49 बॉट. प्रगती याच डिव्हाइसवर सेव्ह होते.
 {0} match, {1} jeet, {2} kills|{0} मैच, {1} जीत, {2} किल|{0} matches, {1} wins, {2} kills|{0} ম্যাচ, {1} জয়, {2} কিল|{0} मॅच, {1} विजय, {2} किल
 {0} sikke|{0} सिक्के|{0} coins|{0} কয়েন|{0} नाणी
 Outfit|पोशाक|Outfit|পোশাক|पोशाख
